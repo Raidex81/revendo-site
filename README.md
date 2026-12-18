@@ -1,2 +1,3 @@
-# revendo-site
-Revendo – privacy policy and Pro activation page
+# Revendo site
+
+Landing page, privacy policy and Pro activation page for the Revendo Chrome extension (GitHub Pages).
