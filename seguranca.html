@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revendo – Segurança: o que faz e o que nunca faz</title>
+<meta name="description" content="O Revendo não pede login, não vê palavras-passe e não mexe na sua conta Vinted. O código é público para qualquer pessoa verificar.">
+<style>
+  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1d2320; background: #f7f6f2; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 44px 20px 60px; }
+  a { color: #0f7b6c; }
+  .logo { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: #0f7b6c; color: #fff; font-weight: 700; font-size: 22px; text-decoration: none; }
+  h1 { font-size: 32px; line-height: 1.2; margin: 18px 0 8px; }
+  h2 { font-size: 21px; margin: 36px 0 10px; }
+  .lead { font-size: 19px; color: #4a524e; margin-top: 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .box { background: #fff; border: 1px solid #e4e2dc; border-radius: 14px; padding: 18px 20px; }
+  .box h3 { margin: 0 0 8px; font-size: 17px; }
+  .box ul { margin: 0; padding-left: 0; list-style: none; }
+  .box li { padding: 5px 0 5px 28px; position: relative; }
+  .yes li::before { content: "✓"; position: absolute; left: 4px; color: #0f7b6c; font-weight: 700; }
+  .no li::before { content: "✕"; position: absolute; left: 4px; color: #b4412f; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e4e2dc; border-radius: 14px; overflow: hidden; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #ecebe6; vertical-align: top; font-size: 16px; }
+  th { background: #f0efe9; font-size: 14px; text-transform: uppercase; letter-spacing: .4px; color: #4a524e; }
+  tr:last-child td { border-bottom: 0; }
+  code { background: #f0efe9; padding: 1px 6px; border-radius: 5px; font-size: 15px; }
+  ol li { margin: 6px 0; }
+  footer { margin-top: 48px; font-size: 14px; color: #6b726e; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="logo" href="./">R</a>
+  <h1>Segurança: o que o Revendo faz e o que nunca faz</h1>
+  <p class="lead">Há extensões que roubam palavras-passe e sessões. Por isso fizemos o Revendo para pedir o mínimo possível e pusemos o código à vista de todos.</p>
+
+  <div class="grid">
+    <div class="box yes">
+      <h3>O que o Revendo faz</h3>
+      <ul>
+        <li>Guarda os seus artigos, custos e respostas <b>só no seu browser</b>.</li>
+        <li>Mostra um botão nas páginas de <b>artigo</b> do Vinted.</li>
+        <li>Lê o título, o preço e o link do artigo <b>só quando clica</b> nesse botão.</li>
+        <li>Se tiver o Pro, verifica a chave de licença uma vez por semana.</li>
+      </ul>
+    </div>
+    <div class="box no">
+      <h3>O que o Revendo nunca faz</h3>
+      <ul>
+        <li>Não pede login nem cria conta.</li>
+        <li>Não vê nem guarda palavras-passe.</li>
+        <li>Não mexe na sua conta Vinted: não publica, não republica, não segue, não envia mensagens.</li>
+        <li>Não lê as suas mensagens, o histórico nem outros sites.</li>
+        <li>Não tem publicidade, rastreio nem analytics, e não vende dados.</li>
+        <li>Não descarrega nem executa código de fora da extensão.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>As permissões, uma a uma</h2>
+  <p>Quando instala, o Chrome mostra-lhe exatamente estas permissões, e só estas:</p>
+  <table>
+    <tr><th>Permissão</th><th>Para que serve</th></tr>
+    <tr><td><code>storage</code></td><td>Guardar os seus dados no próprio browser, no seu computador.</td></tr>
+    <tr><td>Páginas <code>vinted.*/items/*</code></td><td>Mostrar o botão "Guardar no Revendo" nas páginas de artigo. Não funciona noutras páginas do Vinted nem noutros sites.</td></tr>
+  </table>
+  <p>O Revendo não pede acesso a "todos os sites", aos separadores, ao histórico, aos cookies nem às transferências.</p>
+
+  <h2>Que dados saem do seu computador?</h2>
+  <p><b>Na versão gratuita, nenhum.</b> No Pro, sai apenas a chave de licença (por exemplo <code>RVND-XXXX-…</code>), para confirmar que é válida. O pagamento é feito na Stripe: nunca vemos nem guardamos dados do cartão. Detalhes na <a href="privacy.html">política de privacidade</a>.</p>
+
+  <h2>Código aberto: verifique por si</h2>
+  <p>Todo o código da extensão e do servidor de licenças está público. Qualquer pessoa pode lê-lo, ou pedir a alguém de confiança que perceba de informática para o rever.</p>
+  <ul>
+    <li><a href="https://github.com/Raidex81/revendo-site/tree/main/codigo/extensao">Código da extensão</a></li>
+    <li><a href="https://github.com/Raidex81/revendo-site/blob/main/codigo/servidor/revendo-license.ts">Código do servidor de licenças</a></li>
+  </ul>
+
+  <h2>Como confirmar no seu Chrome</h2>
+  <ol>
+    <li>Abra <code>chrome://extensions</code>.</li>
+    <li>No Revendo, carregue em <b>Detalhes</b>.</li>
+    <li>Em <b>Acesso ao site</b> vê que só tem acesso às páginas de artigo do Vinted.</li>
+  </ol>
+
+  <h2>Encontrou um problema?</h2>
+  <p>Se encontrar algo que lhe pareça inseguro, contacte-nos pelo email indicado na página do Revendo na Chrome Web Store. Respondemos e corrigimos com prioridade.</p>
+
+  <h2 style="margin-top:56px">English summary</h2>
+  <p>Revendo never asks you to log in, never sees passwords and never acts on your Vinted account (no posting, relisting, following or messaging). It only runs on Vinted item pages and reads an item's title, price and link when you click its button. Your data stays in your browser; with Pro, only the licence key is checked weekly. The full source code of the extension and the licence server is public on GitHub.</p>
+
+  <footer>
+    O Revendo é uma ferramenta independente, sem qualquer ligação ao Vinted. ·
+    <a href="./">Início</a> · <a href="privacy.html">Privacidade</a>
+  </footer>
+</div>
+</body>
+</html>

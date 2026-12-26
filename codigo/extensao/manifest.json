@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Revendo – Lucro e respostas para vendedores Vinted",
+  "short_name": "Revendo",
+  "version": "0.3.1",
+  "description": "Saiba quanto ganha de verdade em cada venda no Vinted: custos, lucro por artigo e por mês, e respostas prontas. Sem bots, sem risco para a conta.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Revendo",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.vinted.pt/items/*",
+        "https://www.vinted.es/items/*",
+        "https://www.vinted.fr/items/*",
+        "https://www.vinted.it/items/*",
+        "https://www.vinted.de/items/*",
+        "https://www.vinted.be/items/*",
+        "https://www.vinted.nl/items/*",
+        "https://www.vinted.co.uk/items/*",
+        "https://www.vinted.com/items/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

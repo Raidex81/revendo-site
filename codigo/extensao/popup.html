@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Revendo</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo">R</span> Revendo <span id="proBadge" class="badge hidden">PRO</span></div>
+  </header>
+  <nav>
+    <button data-tab="items" class="active" data-i18n="items"></button>
+    <button data-tab="replies" data-i18n="replies"></button>
+    <button data-tab="summary" data-i18n="summary"></button>
+    <button data-tab="pro" data-i18n="pro"></button>
+  </nav>
+
+  <main>
+    <section id="tab-items">
+      <form id="addForm" class="card">
+        <input id="fName" maxlength="140" required>
+        <div class="row">
+          <input id="fCost" inputmode="decimal">
+          <input id="fPrice" inputmode="decimal">
+          <input id="fExtra" inputmode="decimal">
+        </div>
+        <button type="submit" class="primary" data-i18n="add"></button>
+        <p id="itemMsg" class="msg hidden"></p>
+      </form>
+      <ul id="itemList" class="list"></ul>
+    </section>
+
+    <section id="tab-replies" class="hidden">
+      <form id="tplForm" class="card">
+        <input id="tTitle" maxlength="60" required>
+        <textarea id="tText" rows="3" maxlength="1000" required></textarea>
+        <button type="submit" class="primary" data-i18n="save"></button>
+        <p id="tplMsg" class="msg hidden"></p>
+      </form>
+      <ul id="tplList" class="list"></ul>
+    </section>
+
+    <section id="tab-summary" class="hidden">
+      <div class="card">
+        <h3 data-i18n="thisMonth"></h3>
+        <div class="stats">
+          <div><span id="sMonthCount" class="big"></span><small data-i18n="soldCount"></small></div>
+          <div><span id="sMonthRevenue" class="big"></span><small data-i18n="revenue"></small></div>
+          <div><span id="sMonthProfit" class="big"></span><small data-i18n="totalProfit"></small></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 data-i18n="allTime"></h3>
+        <div class="stats">
+          <div><span id="sAllProfit" class="big"></span><small data-i18n="totalProfit"></small></div>
+          <div><span id="sAllMargin" class="big"></span><small data-i18n="avgMargin"></small></div>
+          <div><span id="sStock" class="big"></span><small data-i18n="stockCost"></small></div>
+        </div>
+      </div>
+      <button id="exportBtn" class="secondary" data-i18n="exportCsv"></button>
+    </section>
+
+    <section id="tab-pro" class="hidden">
+      <div class="card">
+        <h3 data-i18n="proTitle"></h3>
+        <p data-i18n="proText"></p>
+        <button id="buyBtn" class="primary" data-i18n="buy"></button>
+        <input id="licenseInput" maxlength="80">
+        <button id="activateBtn" class="secondary" data-i18n="activate"></button>
+        <p id="proMsg" class="msg hidden"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer data-i18n="privacy"></footer>
+  <script src="lib/core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
